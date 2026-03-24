@@ -1,12 +1,12 @@
 const rand = (min, max) => {
   return Math.random() * (max - min) + min;
-}
+};
 
 class Pixel {
   constructor(x, y, color, speed, delay, delayHide, step, boundSize) {
     this.x = x;
     this.y = y;
-    
+
     this.color = color;
     this.speed = rand(0.1, 0.9) * speed;
 
@@ -16,7 +16,7 @@ class Pixel {
     this.maxSizeAvailable = boundSize || 2;
     this.maxSize = rand(this.minSize, this.maxSizeAvailable);
     this.sizeDirection = 1;
-    
+
     this.delay = delay;
     this.delayHide = delayHide;
     this.counter = 0;
@@ -69,7 +69,7 @@ class Pixel {
       }
       return;
     }
-    
+
     this.isFlicking = false;
 
     if (this.size <= 0) {
@@ -87,18 +87,18 @@ class Pixel {
     } else if (this.size <= this.minSize) {
       this.sizeDirection = 1;
     }
-    
-    this.size += this.sizeDirection * this.speed; 
+
+    this.size += this.sizeDirection * this.speed;
   }
 }
 
-const canvas = document.createElement("canvas");
-const container = document.querySelector("#container");
+const canvas = document.createElement('canvas');
+const container = document.querySelector('#container');
 const interval = 1000 / 60;
 
 container.append(canvas);
 
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext('2d');
 
 let width;
 let height;
@@ -112,26 +112,30 @@ let animationDirection = 1;
 const getDelay = (x, y, direction) => {
   let dx = x - width * 0.5;
   let dy = y - height;
-  
+
   if (direction) {
     dy = y;
   }
-  
+
   return Math.sqrt(dx ** 2 + dy ** 2);
-}
+};
 
 const initPixels = () => {
   const h = Math.floor(rand(0, 360));
   const colorsLen = 5;
-  const colors = Array.from({ length: colorsLen }, (_, index) => `hsl(${Math.floor(rand(h, h + (index + 1) * 10))} 100% ${rand(50, 100)}%)`);
-  
+  const colors = Array.from(
+    { length: colorsLen },
+    (_, index) =>
+      `hsl(${Math.floor(rand(h, h + (index + 1) * 10))} 100% ${rand(50, 100)}%)`
+  );
+
   const gap = 6; // Math.floor(width * 0.025)
   const step = (width + height) * 0.005;
   const speed = rand(0.008, 0.25);
   const maxSize = Math.floor(gap * 0.5);
-  
+
   pixels = [];
-  
+
   for (let x = 0; x < width; x += gap) {
     for (let y = 0; y < height; y += gap) {
       if (x + maxSize > width || y + maxSize > height) {
@@ -145,11 +149,11 @@ const initPixels = () => {
       pixels.push(new Pixel(x, y, color, speed, delay, delayHide, step, maxSize));
     }
   }
-}
+};
 
 const animate = () => {
   request = requestAnimationFrame(animate);
-  
+
   const now = performance.now();
   const diff = now - (lastTime || 0);
 
@@ -166,10 +170,10 @@ const animate = () => {
   } else if (ticker <= 0) {
     animationDirection = 1;
   }
-  
+
   let allHidden = true;
 
-  pixels.forEach((pixel) => {
+  pixels.forEach(pixel => {
     if (animationDirection > 0) {
       pixel.show();
     } else {
@@ -179,33 +183,32 @@ const animate = () => {
 
     pixel.draw(ctx);
   });
-  
+
   ticker += animationDirection;
-  
+
   if (animationDirection < 0 && allHidden) {
     ticker = 0;
   }
-}
+};
 
 const resize = () => {
   cancelAnimationFrame(request);
-  
+
   const rect = container.getBoundingClientRect();
- 
+
   width = Math.floor(rect.width);
   height = Math.floor(rect.height);
-  
+
   canvas.width = width;
   canvas.height = height;
-  
+
   initPixels();
-  
+
   ticker = 0;
-  
+
   animate();
-}
+};
 
 new ResizeObserver(resize).observe(container);
 
 document.addEventListener('click', resize);
-
