@@ -25,7 +25,6 @@ class Pixel {
 
   draw(ctx) {
     const centerOffset = this.maxSizeAvailable * 0.5 - this.size * 0.5;
-
     ctx.fillStyle = this.color;
     ctx.fillRect(
       this.x + centerOffset,
@@ -91,9 +90,7 @@ class Pixel {
 const canvas = document.createElement('canvas');
 const container = document.querySelector('#container');
 const interval = 1000 / 60;
-
 container.append(canvas);
-
 const ctx = canvas.getContext('2d');
 
 let width;
