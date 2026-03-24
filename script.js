@@ -6,10 +6,8 @@ class Pixel {
   constructor(x, y, color, speed, delay, delayHide, step, boundSize) {
     this.x = x;
     this.y = y;
-
     this.color = color;
     this.speed = rand(0.1, 0.9) * speed;
-
     this.size = 0;
     this.sizeStep = rand(0, 0.5);
     this.minSize = 0.5;
