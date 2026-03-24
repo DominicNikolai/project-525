@@ -14,13 +14,11 @@ class Pixel {
     this.maxSizeAvailable = boundSize || 2;
     this.maxSize = rand(this.minSize, this.maxSizeAvailable);
     this.sizeDirection = 1;
-
     this.delay = delay;
     this.delayHide = delayHide;
     this.counter = 0;
     this.counterHide = 0;
     this.counterStep = step;
-
     this.isHidden = false;
     this.isFlicking = false;
   }
